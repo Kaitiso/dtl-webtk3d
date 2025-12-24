@@ -1,0 +1,227 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 40px 20px;
+}
+
+.dashboard-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Hero Image */
+.hero-image {
+  width: 100%;
+  max-width: 800px;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Welcome Section */
+.welcome-section {
+  text-align: center;
+  max-width: 600px;
+}
+
+.welcome-section h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.welcome-section p {
+  font-size: 20px;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Start Button */
+.start-design-btn {
+  background: linear-gradient(135deg, #d4ff00 0%, #b8e600 100%);
+  color: #1a1a1a;
+  border: none;
+  padding: 18px 48px;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(212, 255, 0, 0.4);
+}
+
+.start-design-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(212, 255, 0, 0.6);
+  background: linear-gradient(135deg, #e0ff33 0%, #c9f000 100%);
+}
+
+.start-design-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 24px;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 20px;
+}
+
+.feature-item {
+  background: #f8f9fa;
+  padding: 28px 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.feature-item:hover {
+  background: white;
+  border-color: #d4ff00;
+  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.2);
+  transform: translateY(-6px) scale(1.02);
+}
+
+.feature-icon {
+  /* now used by images too: size and contain */
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  transition: transform 0.3s ease;
+  object-fit: contain;
+}
+
+.feature-item:hover .feature-icon {
+  transform: scale(1.1);
+}
+
+.feature-item h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 6px 0;
+}
+
+.feature-item p {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    gap: 30px;
+    padding: 20px;
+  }
+
+  .hero-image {
+    height: 300px;
+  }
+
+  .welcome-section h1 {
+    font-size: 36px;
+  }
+
+  .welcome-section p {
+    font-size: 18px;
+  }
+
+  .start-design-btn {
+    padding: 16px 36px;
+    font-size: 18px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feature-item {
+    padding: 24px 16px;
+  }
+}
+/* ==============================
+   Dashboard Page Scroll Hiding - DISABLED FOR SCROLL FIX
+   ============================== */
+
+/* COMMENTED OUT TO ENABLE SCROLLING
+.dashboard-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dashboard-container::-webkit-scrollbar {
+  display: none;
+}
+
+body:has(.dashboard-container) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+body:has(.dashboard-container)::-webkit-scrollbar {
+  display: none;
+}
+
+html:has(.dashboard-container) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+html:has(.dashboard-container)::-webkit-scrollbar {
+  display: none;
+}
+*/

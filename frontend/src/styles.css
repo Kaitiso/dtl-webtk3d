@@ -1,0 +1,173 @@
+/* Global CSS Reset và Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling cho tất cả trang */
+html {
+  scroll-behavior: smooth;
+  overflow-y: auto !important; /* Force enable scroll */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: #0b0c10;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  color: #e7e7ea;
+  overflow-x: hidden; /* Chỉ ẩn scroll ngang */
+  overflow-y: auto !important; /* Force enable scroll dọc */
+}
+
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.page-content {
+  min-height: calc(100vh - 56px);
+  overflow-y: auto !important; /* Force enable scroll */
+}
+
+.page {
+  color: #e7e7ea;
+  padding: 32px;
+}
+
+/* Nền riêng cho trang Dashboard */
+.page-content[data-route="/dashboard"] {
+  background: #000; /* đen hẳn */
+}
+
+/* (tùy chọn) kéo nền sát biên nhìn giống ảnh */
+.page-content[data-route="/dashboard"] .dash {
+  padding-top: 16px;
+}
+
+/* Override tất cả scroll hiding - Force enable scroll cho tất cả trang */
+.dashboard-container,
+.profile-page,
+.mdash,
+.admin-users,
+.admin-revenue,
+.assets,
+.my-dashboard-container,
+.my-projects-container,
+.projects-page,
+.home-container {
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  -ms-overflow-style: auto !important;
+}
+
+/* Chỉ ẩn scrollbar visual nhưng vẫn cho phép scroll */
+.dashboard-container::-webkit-scrollbar,
+.profile-page::-webkit-scrollbar,
+.mdash::-webkit-scrollbar,
+.admin-users::-webkit-scrollbar,
+.admin-revenue::-webkit-scrollbar,
+.assets::-webkit-scrollbar,
+.my-dashboard-container::-webkit-scrollbar,
+.my-projects-container::-webkit-scrollbar,
+.projects-page::-webkit-scrollbar,
+.home-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-container::-webkit-scrollbar-track,
+.profile-page::-webkit-scrollbar-track,
+.mdash::-webkit-scrollbar-track,
+.admin-users::-webkit-scrollbar-track,
+.admin-revenue::-webkit-scrollbar-track,
+.assets::-webkit-scrollbar-track,
+.my-dashboard-container::-webkit-scrollbar-track,
+.my-projects-container::-webkit-scrollbar-track,
+.projects-page::-webkit-scrollbar-track,
+.home-container::-webkit-scrollbar-track {
+  background: #222;
+}
+
+.dashboard-container::-webkit-scrollbar-thumb,
+.profile-page::-webkit-scrollbar-thumb,
+.mdash::-webkit-scrollbar-thumb,
+.admin-users::-webkit-scrollbar-thumb,
+.admin-revenue::-webkit-scrollbar-thumb,
+.assets::-webkit-scrollbar-thumb,
+.my-dashboard-container::-webkit-scrollbar-thumb,
+.my-projects-container::-webkit-scrollbar-thumb,
+.projects-page::-webkit-scrollbar-thumb,
+.home-container::-webkit-scrollbar-thumb {
+  background: #95ed1b;
+  border-radius: 3px;
+}
+
+.dashboard-container::-webkit-scrollbar-thumb:hover,
+.profile-page::-webkit-scrollbar-thumb:hover,
+.mdash::-webkit-scrollbar-thumb:hover,
+.admin-users::-webkit-scrollbar-thumb:hover,
+.admin-revenue::-webkit-scrollbar-thumb:hover,
+.assets::-webkit-scrollbar-thumb:hover,
+.my-dashboard-container::-webkit-scrollbar-thumb:hover,
+.my-projects-container::-webkit-scrollbar-thumb:hover,
+.projects-page::-webkit-scrollbar-thumb:hover,
+.home-container::-webkit-scrollbar-thumb:hover {
+  background: #7bc916;
+}
+
+/* Giữ scrollbar cho các component cần thiết */
+.modal-content,
+.dropdown-menu,
+.select-options,
+.chat-bot-messages {
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+}
+
+.modal-content::-webkit-scrollbar,
+.dropdown-menu::-webkit-scrollbar,
+.select-options::-webkit-scrollbar,
+.chat-bot-messages::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track,
+.dropdown-menu::-webkit-scrollbar-track,
+.select-options::-webkit-scrollbar-track,
+.chat-bot-messages::-webkit-scrollbar-track {
+  background: #222;
+}
+
+.modal-content::-webkit-scrollbar-thumb,
+.dropdown-menu::-webkit-scrollbar-thumb,
+.select-options::-webkit-scrollbar-thumb,
+.chat-bot-messages::-webkit-scrollbar-thumb {
+  background: #95ed1b;
+  border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover,
+.dropdown-menu::-webkit-scrollbar-thumb:hover,
+.select-options::-webkit-scrollbar-thumb:hover,
+.chat-bot-messages::-webkit-scrollbar-thumb:hover {
+  background: #7bc916;
+}
+
+/* Global scrollbar hide while keeping scroll (fallback if page-level CSS misses) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html,
+body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}

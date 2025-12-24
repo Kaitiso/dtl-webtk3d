@@ -1,0 +1,1120 @@
+/* Base styles override cho trang Design */
+
+/* Keep pages scrollable while hiding the native scrollbar chrome */
+html,
+body {
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+/* Hide the scrollbar track/thumb but keep scroll enabled */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+#root {
+  min-height: 100vh;
+  overflow-x: hidden !important;
+}
+
+.design-page-active body {
+  background: #0d0d0d;
+  color: #f4d35e;
+}
+
+.app-container {
+  display: flex;
+  height: calc(100vh - 70px);
+  min-height: calc(100vh - 70px);
+  position: relative;
+  overflow: hidden !important;
+}
+
+.app-container[style*="flexDirection: column"] {
+  flex-direction: column;
+  overflow: hidden !important;
+}
+
+.design-page-container {
+  display: flex;
+  height: calc(100vh - 70px) !important;
+  min-height: calc(100vh - 70px) !important;
+  position: relative;
+  overflow: hidden !important;
+}
+
+.sidebar {
+  width: 60px;
+  min-width: 60px;
+  background: #121212;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  border-right: 1px solid #222;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  background: #000000;
+  border: 2px solid #f4d35e;
+  border-radius: 8px;
+  color: #f4d35e;
+  font-size: 20px;
+  margin: 8px 0;
+  padding: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.tool-btn:hover {
+  background: #1a1a1a;
+}
+
+.tool-btn.active {
+  background: #95ed1b;
+  border-color: #95ed1b;
+}
+
+.tool-btn.active img {
+  filter: brightness(0) saturate(100%) invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(13%) contrast(100%);
+}
+
+.tool-btn img {
+  display: block;
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.top-bar {
+  display: none;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #222;
+  background: #1a1a1a;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  background: #0d0d0d;
+}
+
+.inspector {
+  width: 240px;
+  background: #121212;
+  padding: 16px;
+  border-left: 1px solid #222;
+  display: flex;
+  flex-direction: column;
+  /* change the inspector panel text color to the requested green */
+  color: #95ed1b;
+}
+
+.inspector h3,
+.inspector h4 {
+  margin-top: 0;
+}
+
+.inspector section {
+  margin-bottom: 20px;
+}
+
+.field-group span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+/* keep the global default but override inside inspector when used */
+.field-group input {
+  width: 40px;
+  margin-right: 6px;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  /* default (kept for global usage) */
+  color: #f4d35e;
+  text-align: center;
+}
+
+/* inputs located inside the inspector should inherit the new green text color */
+.inspector .field-group input {
+  color: #95ed1b;
+}
+
+.object-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.object-icons button {
+  background: #1f1f1f;
+  border: 1px solid #333;
+  color: #f4d35e;
+  font-size: 18px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+/* object icons inside inspector should use the new green color */
+.inspector .object-icons button {
+  color: #95ed1b;
+}
+
+/* ✅ NEW: Grid for model list in 2 columns */
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; /* Giảm gap */
+  justify-items: center;
+  padding-bottom: 10px; /* Thêm padding bottom để không bị cắt */
+}
+
+.model-card {
+  width: 100px;
+  cursor: grab;
+  text-align: center;
+  /* changed to dark tile background per design request */
+  background: #1a1a1a;
+  border-radius: 6px;
+  /* subtle border + shadow tuned for dark background */
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+  padding: 8px;
+}
+
+.model-thumb {
+  width: 100%;
+  height: 80px;
+  object-fit: contain;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 4px;
+  /* make thumb background match the darker tile */
+  background: #1a1a1a;
+}
+
+.model-label {
+  margin-top: 6px;
+  font-size: 0.8em;
+  /* set model name color to requested soft gray */
+  color: #aeb0b2;
+  word-break: break-word;
+}
+.control-button {
+  background-color: black;
+  color: #f4d35e;
+  border: 2px solid #f4d35e;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.control-button:hover {
+  background-color: #1a1a1a;
+}
+
+.tool-pair-container {
+  position: absolute;
+  top: 10px; /* Cách top một chút */
+  right: 10px; /* Ở góc phải của canvas area, không phải toàn màn hình */
+  display: flex;
+  flex-direction: row;
+  gap: 20px; /* khoảng cách giữa 2 cặp */
+  z-index: 100; /* Giảm z-index để không đè lên Properties */
+}
+
+.scrollable {
+  scrollbar-width: thin; /* thin / auto / none */
+  scrollbar-color: #ffd700 #2222224c; /* thumb color / track color */
+}
+
+.tool-pair {
+  display: flex;
+  gap: 5px; /* khoảng cách giữa 2 nút trong 1 cặp */
+}
+
+.tool-pair button {
+  width: 55px;
+  height: 45px;
+  background: #0e0e0e69;
+  border: 3px #eeeeee;
+  border-radius: 6px;
+  color: #f4d35e;
+  border: 2px solid #f4d35e;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tool-pair button:hover {
+  background: #222;
+}
+
+.gold-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffd700;
+  border-radius: 4px;
+  background: #000;
+  box-sizing: border-box; /* giữ kích thước ổn định */
+  display: inline-block;
+  vertical-align: middle; /* cố định baseline */
+  position: relative; /* anchor pseudo */
+}
+
+.gold-checkbox:checked {
+  background: #ffd700;
+  border-color: #ffd700;
+}
+
+/* dấu ✓ không ảnh hưởng layout */
+.gold-checkbox::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 10px;
+  margin-left: -3px;
+  margin-top: -5px;
+  border-right: 2px solid #111;
+  border-bottom: 2px solid #111;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.12s ease;
+}
+.gold-checkbox:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Chrome, Edge, Safari, Opera (WebKit/Chromium) */
+.no-spin::-webkit-outer-spin-button,
+.no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: px;
+}
+
+/* Firefox */
+.no-spin[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield; /* chuẩn hóa */
+}
+/* Vector Controls Styling */
+.field-group {
+  margin-bottom: 12px;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+}
+
+.field-group > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 70px;
+}
+
+.field-group button {
+  transition: all 0.2s ease;
+  width: 60px !important;
+  box-sizing: border-box;
+}
+
+.field-group button:hover {
+  background: #7bc916 !important;
+  transform: scale(1.05);
+}
+
+.field-group button:active {
+  transform: scale(0.95);
+}
+
+.field-group input {
+  width: 60px !important;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+.field-group input:focus {
+  outline: none;
+  border-color: #7bc916;
+  box-shadow: 0 0 0 2px rgba(149, 237, 27, 0.2);
+}
+
+.field-group input::-webkit-outer-spin-button,
+.field-group input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field-group input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Properties Panel Styling */
+.properties-panel h2 {
+  color: #95ed1b;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.properties-panel h4 {
+  color: #95ed1b;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px 0;
+  text-transform: uppercase;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .field-group {
+    gap: 6px !important;
+  }
+  
+  .field-group > div {
+    gap: 2px !important;
+  }
+  
+  .field-group button,
+  .field-group input {
+    width: 50px !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .field-group {
+    flex-direction: column;
+    gap: 8px !important;
+  }
+  
+  .field-group > div {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large screens (1200px+) */
+@media (min-width: 1200px) {
+  .app-container {
+    max-width: none;
+  }
+}
+
+/* Medium screens (768px - 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .sidebar {
+    width: 50px;
+    min-width: 50px;
+  }
+  
+  .tool-btn {
+    margin: 6px 0;
+    padding: 3px;
+    font-size: 18px;
+  }
+  
+  .field-group > div {
+    max-width: 60px;
+  }
+  
+  .field-group button,
+  .field-group input {
+    width: 50px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Small screens (481px - 767px) */
+@media (max-width: 767px) and (min-width: 481px) {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    justify-content: center;
+    padding: 5px 0;
+    border-right: none;
+    border-bottom: 1px solid #222;
+  }
+  
+  .tool-btn {
+    margin: 0 4px;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .main-area {
+    height: calc(100vh - 60px);
+  }
+  
+  .field-group {
+    gap: 4px !important;
+  }
+  
+  .field-group > div {
+    max-width: 55px;
+  }
+  
+  .field-group button,
+  .field-group input {
+    width: 45px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Extra small screens (320px - 480px) */
+@media (max-width: 480px) {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: 50px;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 2px 0;
+    border-right: none;
+    border-bottom: 1px solid #222;
+    overflow-x: auto;
+  }
+  
+  .tool-btn {
+    margin: 0 2px;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  
+  .main-area {
+    height: calc(100vh - 50px);
+  }
+  
+  .field-group {
+    flex-direction: column;
+    gap: 8px !important;
+  }
+  
+  .field-group > div {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: none;
+  }
+  
+  .field-group button,
+  .field-group input {
+    width: 30% !important;
+    font-size: 9px !important;
+  }
+  
+  /* Properties panel adjustments */
+  .properties-panel h2 {
+    font-size: 16px;
+  }
+  
+  .properties-panel h4 {
+    font-size: 12px;
+  }
+}
+
+/* Zoom handling */
+@media (min-resolution: 150dpi) {
+  .field-group button,
+  .field-group input {
+    font-size: 11px !important;
+  }
+}
+
+@media (min-resolution: 200dpi) {
+  .field-group button,
+  .field-group input {
+    font-size: 10px !important;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-width: 767px) and (orientation: landscape) {
+  .app-container {
+    flex-direction: row;
+  }
+  
+  .sidebar {
+    width: 50px;
+    height: 100vh;
+    flex-direction: column;
+    border-right: 1px solid #222;
+    border-bottom: none;
+  }
+  
+  .main-area {
+    height: 100vh;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .tool-btn img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Prevent horizontal scroll */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Flexible canvas wrapper */
+.canvas-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Ensure 3D canvas is responsive */
+canvas {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  display: block;
+}
+/* ==============================
+   Enhanced Grid Styling
+   ============================== */
+
+/* Improve grid line visibility and appearance */
+.design-canvas canvas {
+  background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+}
+
+/* Add subtle glow effect to grid lines */
+.design-canvas .grid-helper {
+  opacity: 0.6;
+  filter: drop-shadow(0 0 1px rgba(51, 51, 51, 0.8));
+}
+
+/* Enhance the infinite grid appearance */
+.infinite-grid {
+  position: relative;
+}
+
+.infinite-grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(90deg, transparent 49%, rgba(51, 51, 51, 0.3) 50%, transparent 51%),
+    linear-gradient(0deg, transparent 49%, rgba(51, 51, 51, 0.3) 50%, transparent 51%);
+  background-size: 100px 100px;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Fade out grid at edges for infinite effect */
+.grid-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.8) 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+/* ==============================
+   Layout Fixes for Canvas Fitting
+   ============================== */
+
+/* Ensure canvas fits properly within container */
+.app-container {
+  box-sizing: border-box;
+  height: calc(100vh - 70px) !important;
+  overflow: hidden !important;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  background: #0d0d0d;
+  min-width: 0; /* Allow flex item to shrink */
+  min-height: 0; /* Allow flex item to shrink */
+  max-width: calc(100vw - 240px - 240px); /* Subtract both sidebars */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fix for Three.js Canvas sizing */
+.canvas-wrapper canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Ensure proper flex layout */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Inspector panel sizing */
+.inspector {
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  background: #121212;
+  padding: 16px;
+  border-left: 1px solid #222;
+  display: flex;
+  flex-direction: column;
+  color: #95ed1b;
+  overflow-y: auto;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10000; /* Ensure Properties panel is above ALL other elements including chat bots */
+}
+
+/* Sidebar sizing */
+.sidebar {
+  width: 60px;
+  min-width: 60px;
+  max-width: 60px;
+  background: #121212;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  border-right: 1px solid #222;
+  flex-shrink: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Model list sidebar */
+.scrollable {
+  width: fit-content !important;
+  min-width: 240px !important;
+  max-width: 280px !important;
+  padding: 10px !important;
+  background: #111 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .inspector {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+  }
+  
+  .scrollable {
+    min-width: 200px !important;
+    max-width: 220px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 136px);
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 5px 0;
+    border-right: none;
+    border-bottom: 1px solid #222;
+    max-width: none;
+  }
+  
+  .main-area {
+    flex-direction: row;
+    height: calc(100vh - 196px); /* 136px header + 60px sidebar */
+  }
+  
+  .canvas-wrapper {
+    height: 100%;
+  }
+  
+  .inspector {
+    width: 100%;
+    height: 200px;
+    max-height: 200px;
+    border-left: none;
+    border-top: 1px solid #222;
+    order: 2;
+  }
+  
+  .scrollable {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 150px !important;
+    order: 1;
+  }
+}
+/* ==============================
+   Tool Pair Container Responsive
+   ============================== */
+
+/* Responsive positioning for tool-pair-container */
+@media (max-width: 768px) {
+  .tool-pair-container {
+    top: 5px;
+    right: 5px;
+    gap: 10px;
+  }
+  
+  .tool-pair {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tool-pair-container {
+    top: 5px;
+    right: 5px;
+    gap: 8px;
+  }
+  
+  .tool-pair {
+    gap: 2px;
+  }
+  
+  .tool-btn {
+    width: 35px !important;
+    height: 35px !important;
+  }
+}
+/* ==============================
+   Properties Panel Alignment Fix
+   ============================== */
+
+.properties-panel .field-group {
+  display: flex;
+  gap: 8px;
+  align-items: stretch; /* Ensure all items have same height */
+  margin-bottom: 8px;
+}
+
+.properties-panel .field-group > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.properties-panel .field-group button {
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  margin: 1px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid #95ed1b;
+  background: transparent;
+  color: #95ed1b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.properties-panel .field-group button:hover {
+  background: rgba(149, 237, 27, 0.2);
+}
+
+.properties-panel .field-group input {
+  width: 100%;
+  height: 32px;
+  padding: 4px 8px;
+  margin: 1px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid #333;
+  background: #1e1e1e;
+  color: #95ed1b;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.properties-panel .field-group input:focus {
+  border-color: #95ed1b;
+  background: #2a2a2a;
+}
+
+.properties-panel .field-group label {
+  font-size: 11px;
+  color: #95ed1b;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+/* ==============================
+   Remove Scroll Bars Completely
+   ============================== */
+
+/* ==============================
+   Design Page Scroll Management
+   ============================== */
+
+/* Design page specific container */
+.design-page-container {
+  height: calc(100vh - 70px);
+  overflow: hidden;
+  display: flex;
+}
+
+/* Ẩn scroll bar cho trang Design */
+body.design-page-active {
+  overflow: hidden;
+  height: 100vh;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+body.design-page-active::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+html:has(body.design-page-active) {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Fallback cho browsers không hỗ trợ :has() */
+.design-page-active {
+  overflow: hidden;
+}
+
+.design-page-active #root {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ==============================
+   Beautiful Green Scrollbar for Model List
+   ============================== */
+
+.scrollable::-webkit-scrollbar {
+  width: 8px; /* Tăng width để dễ thấy hơn */
+}
+
+.scrollable::-webkit-scrollbar-track {
+  background: #1a1a1a; /* Track tối hơn để contrast với thumb */
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #95ed1b 0%, #7bc916 100%); /* Gradient xanh đẹp */
+  border-radius: 4px;
+  border: 1px solid #6ba512; /* Border để nổi bật */
+  box-shadow: 0 2px 4px rgba(149, 237, 27, 0.3); /* Glow effect */
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a8ff2e 0%, #8dd319 100%); /* Sáng hơn khi hover */
+  box-shadow: 0 2px 8px rgba(149, 237, 27, 0.5); /* Glow mạnh hơn */
+}
+
+.scrollable::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #7bc916 0%, #6ba512 100%); /* Tối hơn khi click */
+}
+
+/* Firefox scrollbar */
+.scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: #95ed1b #1a1a1a;
+}
+
+/* ==============================
+   Model List Beautiful Scrollbar
+   ============================== */
+
+/* Model list container */
+.model-list-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 150px); /* Giảm xuống để vừa khít */
+  height: calc(100vh - 150px); /* Chiều cao cố định thay vì min-height */
+  flex: 1;
+  padding-right: 4px;
+}
+
+.model-list-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.model-list-container::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+.model-list-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #95ed1b 0%, #7bc916 100%);
+  border-radius: 4px;
+  border: 1px solid #6ba512;
+  box-shadow: 0 2px 4px rgba(149, 237, 27, 0.3);
+}
+
+.model-list-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a8ff2e 0%, #8dd319 100%);
+  box-shadow: 0 2px 8px rgba(149, 237, 27, 0.5);
+}
+
+.model-list-container::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #7bc916 0%, #6ba512 100%);
+}
+
+/* Model sidebar styling */
+.model-sidebar {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  min-width: 240px;
+  max-width: 280px;
+  padding: 8px 8px 0 8px; /* Giảm padding */
+  background: #111;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: hidden; /* Ẩn overflow của sidebar */
+  overflow-x: hidden;
+}
+
+/* Search input container */
+.model-sidebar > div:first-child {
+  margin-bottom: 8px !important; /* Giảm margin bottom của search */
+}
+
+/* Model list container - tính toán chính xác chiều cao */
+.model-sidebar .model-list-container {
+  height: calc(100vh - 120px) !important; /* Tính chính xác: 100vh - header(70px) - search(40px) - padding(10px) */
+  max-height: calc(100vh - 120px) !important;
+  flex: 1;
+}
+
+/* ==============================
+   Canvas Area Mode Support (Dark/Light)
+   ============================== */
+
+/* Default canvas wrapper - will be overridden by dynamic styles */
+.design-page-container .canvas-wrapper {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  position: relative;
+  overflow: hidden !important;
+  transition: all 0.3s ease; /* Smooth transition between modes */
+}
+
+/* Light mode canvas wrapper */
+.canvas-wrapper.light-mode {
+  background: #3a3a3a;
+  border-left: 2px solid #4a4a4a;
+  border-right: 2px solid #4a4a4a;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Dark mode canvas wrapper */
+.canvas-wrapper.dark-mode {
+  background: #0d0d0d;
+  border-left: 2px solid #222;
+  border-right: 2px solid #222;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Đảm bảo sidebar và Properties panel vẫn tối */
+.design-page-container .scrollable {
+  background: #111 !important; /* Giữ sidebar tối */
+}
+
+.design-page-container .inspector {
+  background: #121212 !important; /* Giữ Properties panel tối */
+}
+/* ==============================
+   Coming Soon Pages - No Scroll
+   ============================== */
+.coming-soon-page {
+  /* Hide scroll bars for WebKit browsers (Chrome, Safari, Edge) */
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* Internet Explorer 10+ */
+  overflow: hidden !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+.coming-soon-page::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Edge */
+}
+
+/* Ensure tabs content area doesn't scroll */
+.app-container > div > div:last-child {
+  overflow: hidden !important;
+  height: calc(100vh - 110px) !important;
+}

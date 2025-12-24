@@ -1,0 +1,223 @@
+/* SCROLL FIX - Override tất cả scroll hiding với highest specificity */
+
+/* Force enable scroll cho html và body với highest priority */
+html, 
+html body,
+html body#root {
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  -ms-overflow-style: auto !important;
+  height: auto !important;
+  min-height: 100% !important;
+}
+
+/* Override tất cả body:has() selectors với higher specificity */
+html body:has(.dashboard-container),
+html body:has(.my-dashboard-container), 
+html body:has(.my-projects-container),
+html body:has(.projects-page),
+html body:has(.assets),
+html body:has(.home-container),
+html body:has(.coding-container),
+html body:has(.admin-users),
+html body:has(.admin-revenue),
+html body:has(.mdash),
+html body:has(.profile-page) {
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  -ms-overflow-style: auto !important;
+}
+
+/* Override webkit scrollbar hiding */
+html body:has(.dashboard-container)::-webkit-scrollbar,
+html body:has(.my-dashboard-container)::-webkit-scrollbar,
+html body:has(.my-projects-container)::-webkit-scrollbar,
+html body:has(.projects-page)::-webkit-scrollbar,
+html body:has(.assets)::-webkit-scrollbar,
+html body:has(.home-container)::-webkit-scrollbar,
+html body:has(.coding-container)::-webkit-scrollbar,
+html body:has(.admin-users)::-webkit-scrollbar,
+html body:has(.admin-revenue)::-webkit-scrollbar,
+html body:has(.mdash)::-webkit-scrollbar,
+html body:has(.profile-page)::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+}
+
+html body:has(.dashboard-container)::-webkit-scrollbar-track,
+html body:has(.my-dashboard-container)::-webkit-scrollbar-track,
+html body:has(.my-projects-container)::-webkit-scrollbar-track,
+html body:has(.projects-page)::-webkit-scrollbar-track,
+html body:has(.assets)::-webkit-scrollbar-track,
+html body:has(.home-container)::-webkit-scrollbar-track,
+html body:has(.coding-container)::-webkit-scrollbar-track,
+html body:has(.admin-users)::-webkit-scrollbar-track,
+html body:has(.admin-revenue)::-webkit-scrollbar-track,
+html body:has(.mdash)::-webkit-scrollbar-track,
+html body:has(.profile-page)::-webkit-scrollbar-track {
+  background: #222 !important;
+}
+
+html body:has(.dashboard-container)::-webkit-scrollbar-thumb,
+html body:has(.my-dashboard-container)::-webkit-scrollbar-thumb,
+html body:has(.my-projects-container)::-webkit-scrollbar-thumb,
+html body:has(.projects-page)::-webkit-scrollbar-thumb,
+html body:has(.assets)::-webkit-scrollbar-thumb,
+html body:has(.home-container)::-webkit-scrollbar-thumb,
+html body:has(.coding-container)::-webkit-scrollbar-thumb,
+html body:has(.admin-users)::-webkit-scrollbar-thumb,
+html body:has(.admin-revenue)::-webkit-scrollbar-thumb,
+html body:has(.mdash)::-webkit-scrollbar-thumb,
+html body:has(.profile-page)::-webkit-scrollbar-thumb {
+  background: #b2ff59 !important;
+  border-radius: 4px !important;
+}
+
+/* Force enable scroll cho tất cả page containers với higher specificity */
+html .page-content,
+html .dashboard-container,
+html .my-dashboard-container,
+html .my-projects-container,
+html .projects-page,
+html .assets,
+html .home-container,
+html .coding-container,
+html .admin-users,
+html .admin-revenue,
+html .profile-page,
+html .mdash {
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  -ms-overflow-style: auto !important;
+  height: auto !important;
+  min-height: 100vh !important;
+}
+
+/* Custom scrollbar cho tất cả containers với higher specificity */
+html .page-content::-webkit-scrollbar,
+html .dashboard-container::-webkit-scrollbar,
+html .my-dashboard-container::-webkit-scrollbar,
+html .my-projects-container::-webkit-scrollbar,
+html .projects-page::-webkit-scrollbar,
+html .assets::-webkit-scrollbar,
+html .home-container::-webkit-scrollbar,
+html .coding-container::-webkit-scrollbar,
+html .admin-users::-webkit-scrollbar,
+html .admin-revenue::-webkit-scrollbar,
+html .profile-page::-webkit-scrollbar,
+html .mdash::-webkit-scrollbar {
+  width: 8px !important;
+  display: block !important;
+}
+
+html .page-content::-webkit-scrollbar-track,
+html .dashboard-container::-webkit-scrollbar-track,
+html .my-dashboard-container::-webkit-scrollbar-track,
+html .my-projects-container::-webkit-scrollbar-track,
+html .projects-page::-webkit-scrollbar-track,
+html .assets::-webkit-scrollbar-track,
+html .home-container::-webkit-scrollbar-track,
+html .coding-container::-webkit-scrollbar-track,
+html .admin-users::-webkit-scrollbar-track,
+html .admin-revenue::-webkit-scrollbar-track,
+html .profile-page::-webkit-scrollbar-track,
+html .mdash::-webkit-scrollbar-track {
+  background: #222 !important;
+}
+
+html .page-content::-webkit-scrollbar-thumb,
+html .dashboard-container::-webkit-scrollbar-thumb,
+html .my-dashboard-container::-webkit-scrollbar-thumb,
+html .my-projects-container::-webkit-scrollbar-thumb,
+html .projects-page::-webkit-scrollbar-thumb,
+html .assets::-webkit-scrollbar-thumb,
+html .home-container::-webkit-scrollbar-thumb,
+html .coding-container::-webkit-scrollbar-thumb,
+html .admin-users::-webkit-scrollbar-thumb,
+html .admin-revenue::-webkit-scrollbar-thumb,
+html .profile-page::-webkit-scrollbar-thumb,
+html .mdash::-webkit-scrollbar-thumb {
+  background: #b2ff59 !important;
+  border-radius: 4px !important;
+}
+
+html .page-content::-webkit-scrollbar-thumb:hover,
+html .dashboard-container::-webkit-scrollbar-thumb:hover,
+html .my-dashboard-container::-webkit-scrollbar-thumb:hover,
+html .my-projects-container::-webkit-scrollbar-thumb:hover,
+html .projects-page::-webkit-scrollbar-thumb:hover,
+html .assets::-webkit-scrollbar-thumb:hover,
+html .home-container::-webkit-scrollbar-thumb:hover,
+html .coding-container::-webkit-scrollbar-thumb:hover,
+html .admin-users::-webkit-scrollbar-thumb:hover,
+html .admin-revenue::-webkit-scrollbar-thumb:hover,
+html .profile-page::-webkit-scrollbar-thumb:hover,
+html .mdash::-webkit-scrollbar-thumb:hover {
+  background: #7ed321 !important;
+}
+
+/* Override any scrollbar-width: none rules */
+html * {
+  scrollbar-width: auto !important;
+}
+
+html *:not(.modal-content):not(.dropdown-menu):not(.select-options) {
+  -ms-overflow-style: auto !important;
+}
+
+/* Ensure body and html can scroll */
+html, html body {
+  overflow: visible !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Force override any display: none on scrollbars */
+html *::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+}
+
+/* Special override for specific problematic selectors */
+html body:has(.dashboard-container),
+html body:has(.my-dashboard-container),
+html body:has(.my-projects-container),
+html body:has(.projects-page),
+html body:has(.assets),
+html body:has(.home-container) {
+  scrollbar-width: auto !important;
+  -ms-overflow-style: auto !important;
+  overflow-y: auto !important;
+}
+
+html body:has(.dashboard-container)::-webkit-scrollbar,
+html body:has(.my-dashboard-container)::-webkit-scrollbar,
+html body:has(.my-projects-container)::-webkit-scrollbar,
+html body:has(.projects-page)::-webkit-scrollbar,
+html body:has(.assets)::-webkit-scrollbar,
+html body:has(.home-container)::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+}
+
+/* Override container-specific scroll hiding */
+html .dashboard-container,
+html .my-dashboard-container,
+html .my-projects-container,
+html .projects-page,
+html .assets,
+html .home-container {
+  scrollbar-width: auto !important;
+  -ms-overflow-style: auto !important;
+  overflow-y: auto !important;
+}
+
+html .dashboard-container::-webkit-scrollbar,
+html .my-dashboard-container::-webkit-scrollbar,
+html .my-projects-container::-webkit-scrollbar,
+html .projects-page::-webkit-scrollbar,
+html .assets::-webkit-scrollbar,
+html .home-container::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+}
