@@ -9,7 +9,7 @@ Thư mục cùng cấp: `frontend/`, `backend/`, `build/`, `SETUP.md`.
 - Backend proxy (Express trong `backend/`) để tải GLB qua proxy cho Meshy.
 
 ## 2. Cấu hình biến môi trường
-
+bắt buộc phải lên supabase tạo link url, groq,meshy,... nếu bạn muốn test, tôi không thể để file env. và key lên được, xin thông cảm
 ### Frontend (`frontend/.env`)
 Ví dụ:
 ```
@@ -27,9 +27,7 @@ PORT=5000
 CORS_ORIGIN=http://localhost:3000
 ```
 
-### Supabase Storage (tóm tắt)
-- Bucket `custom-models`, `thumbnails`, `3d-models` có policy: SELECT public; INSERT/UPDATE/DELETE cho authenticated (hoặc anon nếu muốn).
-- Đảm bảo upload đúng role để tránh 400 RLS.
+
 
 ## 3. Cài đặt & chạy local
 
